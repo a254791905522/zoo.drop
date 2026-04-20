@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy — Zoo Drop Merge</title>
+    <meta name="description" content="How Zoo Drop Merge handles information: collection, device storage, purchases, and children. Plain English summary for players and families.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --mist: #e8f4ef;
+            --sage: #7aad92;
+            --bark: #4a3f35;
+            --muted: rgba(74, 63, 53, 0.82);
+            --paper: #fffcfa;
+            --line: rgba(122, 173, 146, 0.35);
+            --accent: #5a8a9e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Outfit', -apple-system, sans-serif;
+            background: var(--mist);
+            color: var(--bark);
+            min-height: 100vh;
+            line-height: 1.65;
+        }
+
+        .fence-top {
+            height: 10px;
+            background: repeating-linear-gradient(
+                90deg,
+                #c4a574 0px,
+                #c4a574 18px,
+                #a88452 18px,
+                #a88452 36px
+            );
+            opacity: 0.55;
+        }
+
+        .hero-band {
+            padding: 36px 20px 28px;
+            background: linear-gradient(180deg, rgba(197, 234, 212, 0.65) 0%, transparent 100%);
+        }
+
+        .hero-inner {
+            max-width: 680px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-inner .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 2px solid var(--line);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--sage);
+            margin-bottom: 14px;
+        }
+
+        .hero-inner h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(1.55rem, 4.2vw, 2rem);
+            font-weight: 700;
+            color: var(--bark);
+            margin-bottom: 10px;
+        }
+
+        .hero-inner .lede {
+            font-size: 1rem;
+            color: var(--muted);
+            font-weight: 500;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .content {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 20px 56px;
+        }
+
+        .stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .block {
+            background: var(--paper);
+            border-radius: 20px;
+            padding: 22px 22px 20px;
+            border: 2px solid var(--line);
+            box-shadow: 0 10px 28px rgba(74, 63, 53, 0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .block::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(180deg, var(--sage), #b9daf2);
+            border-radius: 20px 0 0 20px;
+        }
+
+        .block-inner { padding-left: 12px; }
+
+        .block h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.12rem;
+            font-weight: 600;
+            color: var(--bark);
+            margin-bottom: 10px;
+        }
+
+        .block p, .block li {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .block p:last-child { margin-bottom: 0; }
+
+        .block ul {
+            margin: 6px 0 0;
+            padding-left: 1.15rem;
+        }
+
+        .block li { margin-bottom: 6px; }
+
+        .highlight {
+            margin-top: 12px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(197, 234, 212, 0.45), rgba(185, 218, 242, 0.35));
+            border: 2px dashed var(--line);
+            font-size: 0.92rem;
+            color: var(--bark);
+            font-weight: 600;
+        }
+
+        .nav-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 28px;
+            padding: 12px 20px;
+            border-radius: 999px;
+            background: var(--paper);
+            border: 2px solid var(--line);
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(74, 63, 53, 0.07);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .nav-home:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(74, 63, 53, 0.1);
+        }
+
+        .bottom-note {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: rgba(74, 63, 53, 0.42);
+        }
+
+        .store-hint {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.65);
+            border: 2px solid var(--line);
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .store-hint strong { color: var(--bark); }
+    </style>
+</head>
+
+<body>
+    <div class="fence-top" aria-hidden="true"></div>
+
+    <header class="hero-band">
+        <div class="hero-inner">
+            <p class="badge" aria-hidden="true">🌿 Player notice</p>
+            <h1>Privacy for Zoo Drop Merge</h1>
+            <p class="lede">This page explains, in everyday language, how the game treats information. It is not a substitute for Apple’s own disclosures or your device settings.</p>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="stack">
+            <article class="block">
+                <div class="block-inner">
+                    <h2>Summary</h2>
+                    <p><strong>Zoo Drop Merge</strong> is built so you can play without creating an in-game account. The experience focuses on puzzles, collection, and progress on your device.</p>
+                    <div class="highlight">The product is designed so that the app does not collect personal data from you for its own analytics or profiling.</div>
+                </div>
+            </article>
+
+            <article class="block">
+                <div class="block-inner">
+                    <h2>What stays on your device</h2>
+                    <p>Gameplay progress, preferences, scores, and similar data may be stored <strong>locally</strong> on your iPhone or iPad. That data belongs to your device and your backup choices (for example iCloud or a computer backup). Removing the app can delete local data unless you restore it from a backup.</p>
+                </div>
+            </article>
+
+            <article class="block">
+                <div class="block-inner">
+                    <h2>App Store &amp; Apple</h2>
+                    <p>Downloading or updating the app, optional purchases, receipts, Family Sharing, and related platform features are handled by <strong>Apple</strong>. Those processes follow Apple’s policies and your Apple ID settings.</p>
+                    <div class="store-hint">
+                        For the official privacy nutrition label and any store-level details Apple shows for this title, open the <strong>Zoo Drop Merge</strong> page in the App Store and review the <strong>App Privacy</strong> section there. Labels can change when the app is updated.
+                    </div>
+                </div>
+            </article>
+
+            <article class="block">
+                <div class="block-inner">
+                    <h2>Children &amp; families</h2>
+                    <p>The game is listed for a broad audience. Parents and guardians can use Screen Time, Ask to Buy, and Apple ID controls that fit their household. If a child uses a shared device, consider enabling restrictions appropriate for your family.</p>
+                </div>
+            </article>
+
+            <article class="block">
+                <div class="block-inner">
+                    <h2>Changes to this summary</h2>
+                    <p>This text may be revised if the game or platform requirements change. The App Store listing remains the best place to check Apple’s current summary for the downloadable app.</p>
+                </div>
+            </article>
+        </div>
+
+        <p style="text-align:center">
+            <a class="nav-home" href="index.html">← Back to Zoo Drop Merge</a>
+        </p>
+        <p class="bottom-note">Zoo Drop Merge · Privacy summary</p>
+    </div>
+</body>
+
+</html>
